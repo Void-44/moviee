@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infinity Anime</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    .fade {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: 0.5s;
+    }
+    .fade.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body class="bg-gray-900 text-white">
+
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 left-0 w-full bg-gray-900/80 backdrop-blur-lg z-50 shadow-lg">
+    <div class="max-w-6xl mx-auto flex justify-between items-center py-4 px-6">
+      <h1 class="text-2xl font-bold tracking-wide text-blue-500">InfinityAnime</h1>
+      <div class="space-x-6 hidden md:flex">
+        <a href="#home" class="hover:text-blue-400">Home</a>
+        <a href="#library" class="hover:text-blue-400">Library</a>
+        <a href="#contact" class="hover:text-blue-400">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home" class="h-screen flex items-center justify-center px-6 text-center">
+
+    <div class="fade max-w-3xl">
+      <h2 class="text-6xl font-extrabold mb-6">
+        Explore <span class="text-blue-500">Unlimited</span> Anime
+      </h2>
+
+      <p class="text-gray-300 text-lg mb-8">
+        The coolest anime discovery website with smooth animations and a clean futuristic UI.
+      </p>
+
+      <a href="#library"
+         class="bg-blue-600 hover:bg-blue-500 transition py-3 px-8 rounded-full font-semibold shadow-xl hover:scale-105">
+        Watch Now
+      </a>
+    </div>
+
+  </section>
+
+  <!-- SEARCH + CATEGORY FILTER -->
+  <section id="library" class="px-6 py-20">
+
+    <h2 class="text-4xl font-bold text-center mb-12 fade">Anime Library</h2>
+
+    <div class="max-w-4xl mx-auto mb-10 space-y-4 fade">
+      <input id="searchInput" 
+             class="w-full p-3 rounded-xl bg-gray-800 border border-gray-700"
+             placeholder="Search for an anime...">
+
+      <select id="categoryFilter"
+              class="w-full p-3 rounded-xl bg-gray-800 border border-gray-700">
+        <option value="all">All Categories</option>
+        <option value="action">Action</option>
+        <option value="fantasy">Fantasy</option>
+        <option value="thriller">Thriller</option>
+        <option value="drama">Drama</option>
+      </select>
+    </div>
+
+    <!-- GRID -->
+    <div id="animeGrid" class="grid md:grid-cols-3 gap-10 max-w-6xl mx-auto">
+
+      <!-- CARD TEMPLATE EXAMPLE -->
+      <div class="anime fade bg-gray-800 rounded-xl overflow-hidden shadow-xl border border-gray-700"
+           data-title="Attack on Titan"
+           data-category="action">
+
+        <img src="assets/images/IMG-20251203-WA0008.jpg" class="h-60 w-full object-cover">
+        
+        <div class="p-4">
+          <h3 class="text-xl font-bold mb-2">Attack on Titan</h3>
+          <p class="text-gray-400 mb-4">Humanity fights terrifying Titans.</p>
+
+          <a href="#"
+             class="block text-center bg-blue-600 hover:bg-blue-500 py-2 rounded-lg font-semibold transition">
+            Watch Now
+          </a>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="anime fade bg-gray-800 rounded-xl overflow-hidden shadow-xl border border-gray-700"
+           data-title="Demon Slayer"
+           data-category="fantasy">
+
+        <img src="assets/images/IMG-20251203-WA0009.jpg" class="h-60 w-full object-cover">
+        
+        <div class="p-4">
+          <h3 class="text-xl font-bold mb-2">Demon Slayer</h3>
+          <p class="text-gray-400 mb-4">A boy becomes a demon hunter.</p>
+
+          <a href="#"
+             class="block text-center bg-blue-600 hover:bg-blue-500 py-2 rounded-lg font-semibold transition">
+            Watch Now
+          </a>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="anime fade bg-gray-800 rounded-xl overflow-hidden shadow-xl border border-gray-700"
+           data-title="Naruto"
+           data-category="action">
+
+        <img src="assets/images/IMG-20251203-WA0013.jpg" class="h-60 w-full object-cover">
+        
+        <div class="p-4">
+          <h3 class="text-xl font-bold mb-2">Naruto</h3>
+          <p class="text-gray-400 mb-4">A ninja's story of ambition.</p>
+
+          <a href="#"
+             class="block text-center bg-blue-600 hover:bg-blue-500 py-2 rounded-lg font-semibold transition">
+            Watch Now
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="px-6 text-center py-20">
+    <h2 class="text-4xl font-bold mb-4 fade">Contact</h2>
+    <p class="text-gray-300 mb-6 fade">Reach out to me</p>
+    <a href="#" 
+       class="bg-blue-600 px-6 py-3 rounded-full hover:bg-blue-500 font-semibold fade">
+      Email Me
+    </a>
+  </section>
+
+  <!-- JS (SEARCH + FADE REVEAL) -->
+  <script>
+    // Fade reveal
+    const fades = document.querySelectorAll(".fade");
+    window.addEventListener("scroll", () => {
+      fades.forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight - 80) {
+          el.classList.add("show");
+        }
+      });
+    });
+
+    // Search + Filter
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const items = document.querySelectorAll(".anime");
+
+    function filterAnime() {
+      const searchText = searchInput.value.toLowerCase();
+      const category = categoryFilter.value;
+
+      items.forEach(card => {
+        const title = card.dataset.title.toLowerCase();
+        const cat = card.dataset.category;
+
+        const matchesSearch = title.includes(searchText);
+        const matchesCategory = category === "all" || cat === category;
+
+        card.style.display = matchesSearch && matchesCategory ? "block" : "none";
+      });
+    }
+
+    searchInput.addEventListener("input", filterAnime);
+    categoryFilter.addEventListener("change", filterAnime);
+  </script>
+
+</body>
+</html>
